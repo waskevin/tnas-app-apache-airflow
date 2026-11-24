@@ -1,0 +1,6 @@
+services:
+  apache-airflow:
+    image: apache/airflow:slim-latest
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai

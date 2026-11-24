@@ -1,0 +1,12 @@
+{
+  "name": "Apache Airflow",
+  "source": "https://airflow.apache.org/",
+  "docker_image": "apache/airflow:slim-latest",
+  "version": "slim-latest",
+  "repository": "https://github.com/waskevin/tnas-app-apache-airflow",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "submission_status": "not_submitted"
+}
