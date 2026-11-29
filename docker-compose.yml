@@ -2,5 +2,13 @@ services:
   apache-airflow:
     image: apache/airflow:slim-latest
     restart: unless-stopped
+    command: standalone
     environment:
       TZ: Asia/Shanghai
+    ports:
+      - "10010:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./config:/opt/airflow/config
+      - ./plugins:/opt/airflow/plugins
