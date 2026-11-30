@@ -6,9 +6,10 @@
     "amd64",
     "arm64"
   ],
-  "evidence": "http_screenshot",
-  "screenshot_path": "precheck-screenshots/apache-airflow/x86_64/run.png",
+  "evidence": "http_screenshot_persistence_recheck",
+  "screenshot_path": "precheck-screenshots/apache-airflow/x86_64/reprecheck-persistence.png",
+  "entrypoint": "http://${ip}:10010",
   "precheck_status": "http_ok",
-  "runtime_note": "x86_64 runtime probe returned HTTP 200; Airflow login page screenshot captured",
+  "runtime_note": "x86_64 isolated NAS recheck with airflow standalone, port 10010, and dags/logs/config/plugins volumes returned HTTP 200; screenshot captured",
   "submission_status": "not_submitted"
 }
