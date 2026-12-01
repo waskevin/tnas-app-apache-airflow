@@ -1,6 +1,6 @@
 services:
   apache-airflow:
-    image: apache/airflow:slim-latest
+    image: apache/airflow:slim-3.4.0
     restart: unless-stopped
     command: standalone
     environment:
@@ -8,6 +8,7 @@ services:
     ports:
       - "10010:8080"
     volumes:
+      - ./airflow-home:/opt/airflow
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ./config:/opt/airflow/config
