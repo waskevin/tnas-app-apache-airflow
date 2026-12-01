@@ -1,0 +1,13 @@
+{
+  "app_id": "apache-airflow-tnas",
+  "version": "1.0.1",
+  "architectures": ["x86_64", "aarch64"],
+  "packages": [
+    {"file": "apache-airflow-tnas_1.0.1.tar.gz", "sha256": "b2884166acced7599f0a6ca592b20522a4d74b9eaac8d5fb98430b0fc2bd2c97"},
+    {"file": "apache-airflow-tnas-arm64_1.0.1.tar.gz", "sha256": "6753eac45e060fc15bd0c9392e73fd097965486f00f87ffda264eb26bbd52af9"}
+  ],
+  "image": "apache/airflow:slim-3.4.0",
+  "package_assets": "prepared locally; binary release upload pending",
+  "runtime_recheck_required": true,
+  "terramaster_submission": "not performed"
+}
