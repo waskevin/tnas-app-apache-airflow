@@ -3,38 +3,28 @@
 ## 应用信息
 
 - 上游项目：https://airflow.apache.org/
-- 官方 Docker Compose 文档：https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/
-- Docker 镜像：`apache/airflow:slim-latest`
-- 架构：linux/amd64、linux/arm64（已通过 Docker Hub 多架构标签核验）
+- 官方 Docker 镜像文档：https://airflow.apache.org/docs/docker-stack/index.html
+- Docker 镜像：`apache/airflow:slim-3.4.0`
+- 架构：linux/amd64、linux/arm64（官方多平台镜像）
 
 ## 运行示例
 
 ```bash
-docker run -d --name apache-airflow --restart unless-stopped -e TZ=Asia/Shanghai apache/airflow:slim-latest
+docker compose up -d
 ```
 
-Airflow 官方 Compose 使用 Web 入口 8080，并将 DAG、日志、配置、插件和元数据数据库持久化；本仓库当前单容器预检仅用于验证镜像启动，正式发布前仍需按官方多服务 Compose 完成持久化复核。仓库不包含密码、令牌或私钥。
-
-## 应用简介
-
-本文档说明本应用在 TerraMaster TOS 上的部署与使用方式；具体功能以应用本身及上游项目文档为准。
+Web 入口为宿主端口 `10010` → 容器端口 `8080`。本包将 `/opt/airflow`、DAG、日志、配置和插件目录持久化到 NAS；请按实际环境设置强随机密钥和管理员密码。
 
 ## 双架构支持
 
-应用元数据与安装材料按 linux/amd64 和 linux/arm64（aarch64）双架构维护；部署时请使用与设备架构匹配的包。
-
-## 配置与数据
-
-请先查看 `docker-compose.yml` 中的环境变量、端口和卷挂载。将持久化目录放在 NAS 数据卷中，并为必填密钥设置强随机值。
+应用材料按 linux/amd64 和 linux/arm64（aarch64）维护；请使用与设备架构匹配的包。镜像标签已从 `slim-latest` 固定为 `slim-3.4.0`，重新预检后再发布。
 
 ## 合规与维护
 
-镜像版本按固定标签维护；许可证、上游来源和第三方声明见 `NOTICE.md`、`LICENSE`（如有）及相关链接。问题反馈请使用 GitHub Issues。
+镜像版本按固定标签维护；仓库不包含密码、令牌或私钥。本仓库只包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
-上游项目、许可证和维护入口以 `app-metadata.json`、`NOTICE.md` 及仓库中的链接为准。
-
-## 仓库文件说明
-
-`README.md` 为用户说明，`docker-compose.yml` 为部署配置，`app-metadata.json` 为应用元数据；其余文件按应用实际目录提供。
+- 上游：https://airflow.apache.org/
+- 官方镜像说明：https://airflow.apache.org/docs/docker-stack/index.html
+- Docker Hub：https://hub.docker.com/r/apache/airflow/tags/
